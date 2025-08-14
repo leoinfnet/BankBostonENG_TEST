@@ -14,6 +14,7 @@ public class Money {
         this.currency = currency;
     }
 
+
     public static Money of(double value, String currency) {
         return new Money(BigDecimal.valueOf(value), currency);
     }
@@ -21,6 +22,14 @@ public class Money {
     public static Money of(BigDecimal value, String currency) {
         return new Money(value, currency);
     }
+    public static Money of(BigDecimal value) {
+        return new Money(value, "BRL");
+    }
+    public static Money of(double value) {
+        return new Money(BigDecimal.valueOf(value), "BRL");
+    }
+
+
 
     public Money add(Money other) {
         requireSameCurrency(other);

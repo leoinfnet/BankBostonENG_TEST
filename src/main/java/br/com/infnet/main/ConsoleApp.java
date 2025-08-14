@@ -74,7 +74,7 @@ public class ConsoleApp {
 
     private void printHeader() {
         System.out.println("\n======================================");
-        System.out.println("      🏦  Banco Demo – Console");
+        System.out.println("      Banco Demo – Console");
         System.out.println("======================================");
     }
 
