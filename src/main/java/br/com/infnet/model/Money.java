@@ -10,7 +10,7 @@ public class Money {
 
     private Money(BigDecimal amount, String currency) {
         // BUG INTENCIONAL: truncando em vez de arredondar corretamente
-        this.amount = amount.setScale(2, RoundingMode.DOWN);
+        this.amount = amount.setScale(2, RoundingMode.HALF_EVEN);
         this.currency = currency;
     }
 
@@ -49,6 +49,7 @@ public class Money {
 
     private void requireSameCurrency(Money other) {
         // BUG INTENCIONAL: compara String por referência, não por conteúdo
+        // CORRETO -> if(!this.currency.equals(other.currency)){
         if (this.currency != other.currency) {
             throw new IllegalArgumentException("Currencies must match");
         }

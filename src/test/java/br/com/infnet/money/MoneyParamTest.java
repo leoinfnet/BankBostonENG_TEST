@@ -1,13 +1,18 @@
 package br.com.infnet.money;
 
 import br.com.infnet.model.Money;
+import net.jqwik.api.Property;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.stream.Stream;
 
+import static java.math.RoundingMode.HALF_EVEN;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -39,6 +44,7 @@ public class MoneyParamTest {
                 Arguments.of("USD", new String("USD"))
         );
     }
+
 
 
 
